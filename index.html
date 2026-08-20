@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Aim Trainer - Test your aim, accuracy and reaction speed."
+    >
+
+    <title>Aim Trainer</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<main class="app">
+
+
+    <!-- ==================================================
+         HEADER
+    =================================================== -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🎯
+            </div>
+
+            <div>
+
+                <h1>
+                    AIM TRAINER
+                </h1>
+
+                <p>
+                    Test your aim and reaction speed
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="header-status">
+
+            <span
+                class="status-dot"
+                id="status-dot"
+            ></span>
+
+            <span id="status-text">
+                READY
+            </span>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ==================================================
+         STATS
+    =================================================== -->
+
+    <section class="stats">
+
+
+        <div class="stat-card">
+
+            <span class="stat-label">
+                SCORE
+            </span>
+
+            <strong
+                class="stat-value"
+                id="score"
+            >
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span class="stat-label">
+                HITS
+            </span>
+
+            <strong
+                class="stat-value"
+                id="hits"
+            >
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span class="stat-label">
+                MISSES
+            </span>
+
+            <strong
+                class="stat-value"
+                id="misses"
+            >
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span class="stat-label">
+                ACCURACY
+            </span>
+
+            <strong
+                class="stat-value"
+                id="accuracy"
+            >
+                100%
+            </strong>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span class="stat-label">
+                REACTION
+            </span>
+
+            <strong
+                class="stat-value"
+                id="reaction"
+            >
+                -- ms
+            </strong>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span class="stat-label">
+                COMBO
+            </span>
+
+            <strong
+                class="stat-value combo"
+                id="combo"
+            >
+                ×0
+            </strong>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==================================================
+         GAME
+    =================================================== -->
+
+    <section class="game-wrapper">
+
+
+        <div class="game-header">
+
+            <div>
+
+                <span>
+                    TARGETS
+                </span>
+
+                <strong id="target-count">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    TIME
+                </span>
+
+                <strong id="time">
+                    30
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <div
+            id="game-area"
+            class="game-area"
+        >
+
+
+            <!-- START SCREEN -->
+
+            <div
+                id="start-screen"
+                class="start-screen"
+            >
+
+                <div class="start-icon">
+                    🎯
+                </div>
+
+                <h2>
+                    Ready to test your aim?
+                </h2>
+
+                <p>
+                    Hit every target as fast as you can.
+                </p>
+
+                <button
+                    id="start-button"
+                    class="start-button"
+                >
+                    START GAME
+                </button>
+
+            </div>
+
+
+
+            <!-- TARGET -->
+
+            <div
+                id="target"
+                class="target hidden"
+            ></div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==================================================
+         FOOTER
+    =================================================== -->
+
+    <footer class="footer">
+
+
+        <div>
+
+            <span>
+                BEST SCORE
+            </span>
+
+            <strong id="best-score">
+                0
+            </strong>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                BEST REACTION
+            </span>
+
+            <strong id="best-reaction">
+                -- ms
+            </strong>
+
+        </div>
+
+
+        <button
+            id="restart-button"
+            class="restart-button"
+        >
+            RESTART
+        </button>
+
+
+    </footer>
+
+
+</main>
+
+
+
+<!-- ==================================================
+     RESULT MODAL
+=================================================== -->
+
+<div
+    id="result-overlay"
+    class="result-overlay hidden"
+>
+
+
+    <div class="result-card">
+
+
+        <div class="result-icon">
+            🏆
+        </div>
+
+
+        <span class="result-small">
+            GAME COMPLETE
+        </span>
+
+
+        <h2 id="result-title">
+            GREAT AIM
+        </h2>
+
+
+        <p
+            id="result-message"
+            class="result-message"
+        >
+            Keep practicing!
+        </p>
+
+
+
+        <div class="result-grid">
+
+
+            <div class="result-item">
+
+                <span>
+                    SCORE
+                </span>
+
+                <strong id="result-score">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="result-item">
+
+                <span>
+                    HITS
+                </span>
+
+                <strong id="result-hits">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="result-item">
+
+                <span>
+                    MISSES
+                </span>
+
+                <strong id="result-misses">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="result-item">
+
+                <span>
+                    ACCURACY
+                </span>
+
+                <strong id="result-accuracy">
+                    100%
+                </strong>
+
+            </div>
+
+
+            <div class="result-item">
+
+                <span>
+                    AVG REACTION
+                </span>
+
+                <strong id="result-reaction">
+                    -- ms
+                </strong>
+
+            </div>
+
+
+            <div class="result-item">
+
+                <span>
+                    TARGETS
+                </span>
+
+                <strong id="result-targets">
+                    0
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+
+        <button
+            id="play-again"
+            class="start-button"
+        >
+            PLAY AGAIN
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
